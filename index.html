@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Health Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <span class="logo-mark">◈</span>
+      <div>
+        <h1>Health Dashboard</h1>
+        <p class="subtitle">Customer Success · Q2 2026</p>
+      </div>
+    </div>
+    <div class="header-stats" id="headerStats"></div>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Search accounts..." />
+    <select id="statusFilter">
+      <option value="all">All Statuses</option>
+      <option value="healthy">Healthy</option>
+      <option value="neutral">Neutral</option>
+      <option value="at-risk">At Risk</option>
+      <option value="churning">Churning</option>
+    </select>
+    <select id="sortSelect">
+      <option value="name">Sort: Name</option>
+      <option value="usageScore">Sort: Usage Score</option>
+      <option value="openTickets">Sort: Open Tickets</option>
+      <option value="renewalDate">Sort: Renewal Date</option>
+    </select>
+  </div>
+
+  <main id="grid" class="card-grid"></main>
+
+  <!-- DETAIL PANEL -->
+  <div id="detailPanel" class="detail-panel hidden">
+    <div class="detail-panel-inner">
+      <div class="detail-header">
+        <div>
+          <div class="detail-company" id="detailCompany"></div>
+          <div class="detail-meta" id="detailMeta"></div>
+        </div>
+        <button class="detail-close" id="detailClose">✕</button>
+      </div>
+      <div class="detail-stats" id="detailStats"></div>
+      <div class="detail-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
